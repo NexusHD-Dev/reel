@@ -1,0 +1,8 @@
+# local dev server
+_srv.js
+
+# earlier standalone tool, not part of the site
+vidfast-embed-builder.html
+
+.DS_Store
+Thumbs.db
