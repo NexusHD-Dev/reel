@@ -2,6 +2,8 @@
 
 A single-file movie and TV browser built on TMDB, with playback through the vidfast embed.
 
+**Live site:** <https://roblesraje1-design.github.io/reel/>
+
 ![Reel home](screenshot.png)
 
 ## Features
