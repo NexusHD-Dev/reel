@@ -20,24 +20,28 @@
   * { box-sizing: border-box; }
   :root {
     color-scheme: dark;
-    --bg: #07080a;
-    --bg-soft: #0b0d11;
-    --card: #12151a;
+    --bg: #030304;
+    --bg-soft: #09090b;
+    --card: #101013;
     --line: rgba(255,255,255,.075);
     --line-strong: rgba(255,255,255,.16);
-    --text: #f3f5f7;
-    --muted: #99a1ae;
-    --dim: #6f7783;
-    --accent: #ff2b3d;
-    --accent-rgb: 255,43,61;
-    --accent-ink: #170307;
+    --text: #f4f2f3;
+    --muted: #a3a0a4;
+    --dim: #747176;
+    --accent: #ff1834;
+    --accent-rgb: 255,24,52;
+    --accent-ink: #1b0307;
     --radius: 14px;
   }
-  html[data-theme="lime"]   { --accent: #c8f751; --accent-rgb: 200,247,81;  --accent-ink: #0b0f03; }
-  html[data-theme="ice"]    { --accent: #58c8ff; --accent-rgb: 88,200,255;  --accent-ink: #04121b; }
-  html[data-theme="violet"] { --accent: #a78bfa; --accent-rgb: 167,139,250; --accent-ink: #120a24; }
-  html[data-theme="amber"]  { --accent: #ffb020; --accent-rgb: 255,176,32;  --accent-ink: #1a1002; }
-  html[data-theme="mono"]   { --accent: #e6e9ee; --accent-rgb: 230,233,238; --accent-ink: #0a0a0a; }
+  html[data-theme="ember"]  { --accent: #ff654f; --accent-rgb: 255,101,79; --accent-ink: #1b0703; }
+  html[data-theme="rose"]   { --accent: #ff5c8a; --accent-rgb: 255,92,138; --accent-ink: #1a030a; }
+  html[data-theme="gold"]   { --accent: #ffc45c; --accent-rgb: 255,196,92; --accent-ink: #171004; }
+  html[data-theme="teal"]   { --accent: #38d5c3; --accent-rgb: 56,213,195; --accent-ink: #031311; }
+  html[data-theme="lime"]   { --accent: #b9ef54; --accent-rgb: 185,239,84; --accent-ink: #0b1003; }
+  html[data-theme="ice"]    { --accent: #62c7ff; --accent-rgb: 98,199,255; --accent-ink: #04121b; }
+  html[data-theme="violet"] { --accent: #b18cff; --accent-rgb: 177,140,255; --accent-ink: #10071e; }
+  html[data-theme="amber"]  { --accent: #ffb020; --accent-rgb: 255,176,32; --accent-ink: #1a1002; }
+  html[data-theme="mono"]   { --accent: #e2e4e8; --accent-rgb: 226,228,232; --accent-ink: #09090a; }
   html { background: var(--bg); }
   body {
     margin: 0;
@@ -60,15 +64,19 @@
     position: sticky; top: 0; z-index: 40;
     display: flex; align-items: center; gap: 22px;
     height: 66px; padding: 0 28px;
-    background: #07080a;
+    background: rgba(3,3,4,.94); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
     border-bottom: 1px solid var(--line);
   }
-  .brand { font-size: 20px; font-weight: 700; letter-spacing: -.045em; }
+  .brand { font-size: 21px; font-weight: 740; letter-spacing: -.055em; }
   .brand span { color: var(--accent); }
-  .tabs { display: flex; gap: 2px; }
-  .tabs a { padding: 7px 12px; border-radius: 999px; font-size: 13px; color: var(--muted); transition: color .18s, background .18s; }
+  .tabs { display: flex; align-items: center; gap: 3px; }
+  .tabs a { padding: 8px 11px; border-radius: 999px; font-size: 12.5px; color: var(--muted); transition: color .18s, background .18s; white-space: nowrap; }
   .tabs a:hover { color: var(--text); background: rgba(255,255,255,.05); }
   .tabs a.active { color: var(--text); background: rgba(255,255,255,.075); }
+  .profile-trigger { display:inline-flex; align-items:center; gap:8px; padding:4px 9px 4px 4px; border:1px solid var(--line); border-radius:999px; background:rgba(255,255,255,.035); color:var(--text); cursor:pointer; font-size:12px; }
+  .profile-trigger:hover { border-color:var(--line-strong); background:rgba(255,255,255,.07); }
+  .profile-avatar { width:28px; height:28px; display:grid; place-items:center; border-radius:50%; background:linear-gradient(145deg,rgba(var(--accent-rgb),.34),rgba(var(--accent-rgb),.08)); font-size:15px; }
+  .profile-name { max-width:90px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
   .search { margin-left: auto; position: relative; display: none; align-items: center; }
   .search.ready { display: flex; }
   .search input {
@@ -334,15 +342,33 @@
 
   /* watch */
   .watch { max-width: 1180px; margin: 0 auto; padding: 22px 28px 40px; }
+  .watch-cinema { position:relative; min-height:100svh; background:#000; }
+  .watch-cinema .watch-stage { position:absolute; inset:0; width:100%; height:100%; aspect-ratio:auto; border:0; border-radius:0; box-shadow:none; }
   .watch-stage {
     position: relative; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden;
     background: #000; border: 1px solid var(--line); box-shadow: 0 44px 90px -46px #000;
   }
   .watch-stage iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .watch-cinema:fullscreen { width:100vw; height:100vh; min-height:100vh; background:#000; }
   .watch-stage .stage-skel { position: absolute; inset: 0; }
+  .watch-chrome { position:absolute; z-index:3; inset:0 0 auto; display:flex; align-items:center; justify-content:space-between; gap:16px; padding:20px clamp(18px,4vw,56px); background:linear-gradient(180deg,rgba(0,0,0,.78),transparent); pointer-events:none; }
+  .watch-chrome > * { pointer-events:auto; }
+  .watch-chrome-bottom { inset:auto 0 0; align-items:flex-end; background:linear-gradient(0deg,rgba(0,0,0,.82),transparent); }
+  .watch-label { color:#fff; font-size:14px; font-weight:600; text-shadow:0 2px 12px #000; }
+  .watch-subtitle { display:block; color:rgba(255,255,255,.68); font-size:12px; margin-top:4px; }
+  .watch-tools { display:flex; gap:8px; align-items:center; }
+  .watch-tools .icon-btn { color:#fff; background:rgba(10,10,12,.68); border-color:rgba(255,255,255,.2); }
+  body.is-watching { overflow:hidden; }
+  body.is-watching .nav, body.is-watching .foot { display:none; }
+  body.is-watching #view { min-height:100svh; }
+  body.is-watching .watch { max-width:none; padding:0; }
+  body.is-watching .watch-eps { display:none; }
+  body.is-watching .watch-eps.open { display:block; }
+  body.episode-picker-open .watch-chrome-bottom { display:none; }
   .watch-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-top: 18px; }
   .watch-head h1 { font-size: 22px; letter-spacing: -.02em; margin: 8px 0 6px; }
   .watch-eps { margin-top: 26px; border-top: 1px solid var(--line); padding-top: 18px; }
+  body.is-watching .watch-eps.open { position:fixed; z-index:20; left:0; right:0; bottom:0; max-height:62svh; overflow:auto; margin:0; padding:18px clamp(18px,4vw,56px) 28px; border:1px solid var(--line-strong); border-bottom:0; border-radius:18px 18px 0 0; background:#08080a; box-shadow:0 -24px 80px rgba(0,0,0,.8); isolation:isolate; }
   .chips { display: flex; gap: 8px; overflow-x: auto; padding: 12px 0 4px; scrollbar-width: none; }
   .chips::-webkit-scrollbar { display: none; }
   .chip {
@@ -435,21 +461,69 @@
   .foot a:hover { color: var(--text); }
   .foot .dot { opacity: .5; margin: 0 6px; }
 
+  .profile-modal { position:fixed; inset:0; z-index:150; display:grid; place-items:center; padding:20px; background:rgba(0,0,0,.78); backdrop-filter:blur(14px); }
+  .profile-modal[hidden] { display:none; }
+  .profile-panel { width:min(560px,100%); max-height:min(760px,calc(100svh - 40px)); overflow:auto; padding:24px; border:1px solid var(--line-strong); border-radius:20px; background:#0c0c0f; box-shadow:0 32px 100px rgba(0,0,0,.7); }
+  .profile-panel-head { display:flex; justify-content:space-between; align-items:center; gap:16px; margin-bottom:18px; }
+  .profile-panel-head h2 { margin:0; font-size:21px; letter-spacing:-.03em; }
+  .profile-list { display:grid; gap:8px; }
+  .profile-item { display:flex; align-items:center; gap:12px; padding:11px; border:1px solid var(--line); border-radius:13px; background:rgba(255,255,255,.025); }
+  .profile-item.active { border-color:rgba(var(--accent-rgb),.46); background:rgba(var(--accent-rgb),.07); }
+  .profile-item .profile-avatar { width:40px; height:40px; font-size:20px; flex:none; }
+  .profile-item-main { min-width:0; flex:1; }
+  .profile-item-main b { display:block; font-size:13px; }
+  .profile-item-main span { display:block; margin-top:3px; color:var(--muted); font-size:11px; }
+  .profile-item-actions { display:flex; gap:6px; }
+  .profile-form { display:grid; gap:13px; margin-top:16px; padding-top:18px; border-top:1px solid var(--line); }
+  .profile-form label { display:grid; gap:6px; color:var(--muted); font-size:12px; }
+  .profile-form input, .profile-form select { width:100%; padding:10px 12px; border-radius:9px; border:1px solid var(--line); background:#141418; font-size:13px; }
+  .profile-form-actions { display:flex; justify-content:flex-end; gap:8px; }
+  .profile-note { color:var(--dim); font-size:11px; line-height:1.55; margin:12px 0 0; }
+  .genre-grid { display:flex; flex-wrap:wrap; gap:9px; margin:20px 28px 40px; }
+  .genre-chip { padding:9px 14px; border:1px solid var(--line); border-radius:999px; color:var(--muted); background:rgba(255,255,255,.025); cursor:pointer; }
+  .genre-chip:hover { color:var(--text); border-color:rgba(var(--accent-rgb),.6); background:rgba(var(--accent-rgb),.09); }
+  .continue-art { position:relative; }
+  .progress-line { position:absolute; left:0; right:0; bottom:0; height:3px; background:rgba(255,255,255,.24); }
+  .progress-line i { display:block; height:100%; background:var(--accent); }
+  .profile-item-actions .btn { padding:8px 10px; font-size:11px; }
+
+  @media (max-width: 1000px) {
+    .nav { gap:9px 10px; padding:9px 18px 0; height:auto; flex-wrap:wrap; }
+    .brand { order:1; }
+    .search { order:2; margin-left:auto; flex:1; min-width:180px; }
+    .nav > .icon-btn, .profile-trigger { order:2; }
+    .tabs { order:3; flex:1 0 100%; width:100%; gap:2px; padding:0 0 9px; overflow-x:auto; scrollbar-width:none; }
+    .tabs::-webkit-scrollbar { display:none; }
+  }
   @media (max-width: 900px) {
     .detail-inner { grid-template-columns: 160px 1fr; gap: 24px; padding-top: 70px; }
     .detail-bg { height: 480px; }
+    .nav { gap:12px; padding:0 18px; }
+    .tabs a { padding:8px 9px; }
   }
   @media (max-width: 720px) {
-    .nav { gap: 10px 12px; padding: 10px 16px 0; height: auto; flex-wrap: wrap; }
+    .nav { gap: 9px 10px; padding: 9px 14px 0; height: auto; flex-wrap: wrap; }
     .brand { order: 1; }
     .search { order: 2; margin-left: auto; }
-    .icon-btn { order: 2; }
-    .tabs { display: flex; order: 3; flex: 1 0 100%; width: 100%; gap: 4px; padding: 0 0 10px; margin: 0; }
-    .tabs a { padding: 7px 11px; font-size: 12.5px; }
+    .nav > .icon-btn, .profile-trigger { order: 2; }
+    .tabs { display: flex; order: 3; flex: 1 0 100%; width: 100%; gap: 2px; padding: 0 0 9px; margin: 0; overflow-x:auto; scrollbar-width:none; }
+    .tabs::-webkit-scrollbar { display:none; }
+    .profile-name { display:none; }
+    .watch-cinema { min-height:100svh; }
+    .watch-chrome { padding:15px 14px; }
+    .watch-tools { gap:5px; }
+    .watch-tools .icon-btn { width:32px; height:32px; }
+    .tabs a { padding: 7px 9px; font-size: 12px; }
     .search { flex: 1; min-width: 0; }
     .search input { width: 100%; }
     .search input:focus { width: 100%; }
     .search kbd { display: none; }
+    .profile-name { display:none; }
+    .profile-trigger { padding-right:5px; }
+    .profile-panel { padding:19px; }
+    .watch-chrome { padding:15px 14px; }
+    .watch-tools { gap:5px; }
+    .watch-tools .icon-btn { width:32px; height:32px; }
     .hero { min-height: 460px; }
     .hero-inner { padding: 80px 18px 34px; }
     .hero-overview { font-size: 13.5px; -webkit-line-clamp: 4; }
@@ -476,10 +550,13 @@
 <div id="app" hidden>
   <header class="nav">
     <a class="brand" href="#/">reel<span>.</span></a>
-    <nav class="tabs" aria-label="Library">
-      <a href="#/" data-tab="movies" class="active">Movies</a>
-      <a href="#/tv" data-tab="tv">TV shows</a>
-      <a href="#/popular" data-tab="popular">Popular</a>
+    <nav class="tabs" aria-label="Browse">
+      <a href="#/" data-tab="home" class="active">Home</a>
+      <a href="#/movies" data-tab="movies">Movies</a>
+      <a href="#/tv" data-tab="tv">Series</a>
+      <a href="#/popular" data-tab="popular">Trending</a>
+      <a href="#/genres" data-tab="genres">Genres</a>
+      <a href="#/my-list" data-tab="my-list">My list</a>
     </nav>
     <form class="search ready" id="searchForm" role="search">
       <span class="s-icon">
@@ -488,6 +565,9 @@
       <input id="searchInput" type="search" placeholder="Search movies and shows" aria-label="Search movies and shows" autocomplete="off">
       <kbd>/</kbd>
     </form>
+    <button class="profile-trigger" id="profileTrigger" type="button" aria-label="Switch profile">
+      <span class="profile-avatar" id="navAvatar">◉</span><span class="profile-name" id="navProfileName">Profile</span>
+    </button>
     <a class="icon-btn" id="settingsBtn" href="#/settings" title="Settings" aria-label="Settings">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.2"/><circle cx="8" cy="17" r="2.2"/></svg>
     </a>
@@ -499,6 +579,20 @@
     <span id="footNote">Reel · powered by TMDB</span>
     <span>This product uses the TMDB API but is not endorsed or certified by TMDB.</span>
   </footer>
+</div>
+
+<div id="profileModal" class="profile-modal" hidden>
+  <section class="profile-panel" role="dialog" aria-modal="true" aria-labelledby="profileHeading">
+    <div class="profile-panel-head"><h2 id="profileHeading">Who's watching?</h2><button class="icon-btn" id="profileClose" type="button" aria-label="Close profiles">×</button></div>
+    <div class="profile-list" id="profileList"></div>
+    <form class="profile-form" id="profileForm">
+      <label>Profile name<input id="profileNameInput" maxlength="24" required placeholder="A name for this profile"></label>
+      <label>Avatar<select id="profileAvatarInput"><option>◉</option><option>✦</option><option>🎬</option><option>🌙</option><option>🐈</option><option>🚀</option></select></label>
+      <label>Optional 4-digit PIN<input id="profilePinInput" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="Leave blank for no PIN"></label>
+      <div class="profile-form-actions"><button class="btn primary" type="submit">Add profile</button></div>
+    </form>
+    <p class="profile-note">Profiles separate your list and watch progress on this device. A profile PIN is only a casual local lock, not account security.</p>
+  </section>
 </div>
 
 <div id="trailerModal" class="modal" hidden>
@@ -518,7 +612,7 @@
   var PREFS_STORE = "reel.prefs";
   var DEFAULT_KEY = "8890a6dbd4e50c337b317e0886a1cc45";
   var RECENT_STORE = "reel.recent";
-  var ACCENT = "ff2b3d";
+  var ACCENT = "ff1834";
 
   var ICON_STAR = '<svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2l2.9 6.2 6.8.9-4.9 4.7 1.2 6.7-6-3.3-6 3.3 1.2-6.7L2.3 9.3l6.8-.9z"/></svg>';
   var ICON_PLAY = '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
@@ -604,10 +698,17 @@
   var state = { key: "", tab: "movies" };
   var cache = {};
 
+  var profiles = loadProfiles();
+  var activeProfile = readStore("reel.activeProfile") || (profiles[0] && profiles[0].id) || "default";
+  var profilePromptTarget = "";
   var prefs = loadPrefs();
   function loadPrefs() {
-    var d = { theme: "red", motion: true, start: "movies", autoplay: true };
-    try { var s = JSON.parse(readStore(PREFS_STORE) || "{}"); for (var k in s) d[k] = s[k]; } catch (e) {}
+    var d = { theme: "red", motion: true, start: "movies", autoplay: false, provider: "vidfast", nextEpisode: true, episodeSelector: true, autoplayNextEpisode: false, playbackPrefsVersion: 2 };
+    try {
+      var s = JSON.parse(readStore(PREFS_STORE) || "{}");
+      for (var k in s) d[k] = s[k];
+      if ((s.playbackPrefsVersion || 0) < 2) { d.autoplay = false; d.autoplayNextEpisode = false; d.playbackPrefsVersion = 2; writeStore(PREFS_STORE, JSON.stringify(d)); }
+    } catch (e) {}
     return d;
   }
   function savePrefs() { writeStore(PREFS_STORE, JSON.stringify(prefs)); applyPrefs(); }
@@ -629,6 +730,93 @@
   function readStore(k) { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } }
   function writeStore(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   function dropStore(k) { try { localStorage.removeItem(k); } catch (e) {} }
+  function loadProfiles() {
+    try {
+      var list = JSON.parse(readStore("reel.profiles") || "[]");
+      if (Array.isArray(list) && list.length) return list;
+    } catch (e) {}
+    var initial = [{ id: "default", name: "Main profile", avatar: "◉", pinHash: "", createdAt: Date.now() }];
+    writeStore("reel.profiles", JSON.stringify(initial));
+    return initial;
+  }
+  function saveProfiles() { writeStore("reel.profiles", JSON.stringify(profiles)); updateProfileButton(); }
+  function profileKey(key) { return "reel.profile." + activeProfile + "." + key; }
+  function hashPin(pin) {
+    if (!pin) return Promise.resolve("");
+    if (!window.crypto || !crypto.subtle) return Promise.reject(new Error("PIN setup requires a secure browser connection."));
+    return crypto.subtle.digest("SHA-256", new TextEncoder().encode("reel-profile:" + pin)).then(function (hash) {
+      return Array.prototype.map.call(new Uint8Array(hash), function (b) { return b.toString(16).padStart(2, "0"); }).join("");
+    });
+  }
+  function updateProfileButton() {
+    var p = profiles.filter(function (x) { return x.id === activeProfile; })[0] || profiles[0];
+    if (!p) return;
+    activeProfile = p.id;
+    var name = $("#navProfileName"), avatar = $("#navAvatar");
+    if (name) name.textContent = p.name;
+    if (avatar) avatar.textContent = p.avatar || "◉";
+  }
+  function getRecent() {
+    try { return JSON.parse(readStore(profileKey("recent")) || (activeProfile === "default" ? readStore(RECENT_STORE) : "[]")) || []; }
+    catch (e) { return []; }
+  }
+  function saveRecent(o, type, season, episode) {
+    var list = getRecent(), previous=list.filter(function (x) { return x.type === type && String(x.id) === String(o.id); })[0];
+    list = list.filter(function (x) { return !(x.type === type && String(x.id) === String(o.id)); });
+    var nextSeason=Number(season)||1, nextEpisode=Number(episode)||1;
+    var samePlayback=previous && (type!=="tv" || (Number(previous.season)===nextSeason && Number(previous.episode)===nextEpisode));
+    list.unshift({ type:type, id:o.id, title:titleOf(o), poster:o.poster_path || "", year:year(dateOf(o)), vote:o.vote_average || 0, season:nextSeason, episode:nextEpisode, progress:samePlayback?previous.progress:0, duration:samePlayback?previous.duration:0 });
+    writeStore(profileKey("recent"), JSON.stringify(list.slice(0, 30)));
+  }
+  var progressWriteAt = {};
+  function savePlaybackProgress(playback, currentTime, duration, ended) {
+    if (!playback || !Number.isFinite(currentTime) || !Number.isFinite(duration) || duration <= 0) return;
+    var token = activeProfile + ":" + playback.type + ":" + playback.id + ":" + playback.season + ":" + playback.episode;
+    var now = Date.now();
+    if (!ended && now - (progressWriteAt[token] || 0) < 10000) return;
+    progressWriteAt[token] = now;
+    var list = getRecent();
+    var item = list.filter(function (x) { return x.type === playback.type && String(x.id) === String(playback.id); })[0];
+    if (!item) return;
+    item.season = playback.season || item.season || 1;
+    item.episode = playback.episode || item.episode || 1;
+    item.duration = Math.floor(duration);
+    item.progress = ended || duration - currentTime < 30 ? 0 : Math.floor(Math.max(0, currentTime));
+    writeStore(profileKey("recent"), JSON.stringify(list));
+  }
+  function getMyList() { try { return JSON.parse(readStore(profileKey("myList")) || "[]") || []; } catch (e) { return []; } }
+  function isSaved(type, id) { return getMyList().some(function (x) { return x.type === type && String(x.id) === String(id); }); }
+  function toggleMyList(item) {
+    var list = getMyList(), found = list.some(function (x) { return x.type === item.type && String(x.id) === String(item.id); });
+    list = found ? list.filter(function (x) { return !(x.type === item.type && String(x.id) === String(item.id)); }) : [item].concat(list);
+    writeStore(profileKey("myList"), JSON.stringify(list));
+    return !found;
+  }
+  function openProfiles() { renderProfiles(); $("#profileModal").hidden = false; setTimeout(function(){ var b=$("#profileClose"); if(b)b.focus(); },20); }
+  function closeProfiles() { $("#profileModal").hidden = true; updateProfileButton(); }
+  function renderProfiles() {
+    $("#profileList").innerHTML = profiles.map(function(p){ return '<div class="profile-item' + (p.id===activeProfile?' active':'') + '"><span class="profile-avatar">' + esc(p.avatar || "◉") + '</span><div class="profile-item-main"><b>' + esc(p.name) + '</b><span>' + (p.id===activeProfile?'Currently watching':p.pinHash?'PIN protected on this device':'No PIN') + '</span></div><div class="profile-item-actions"><button class="btn ghost choose-profile" data-id="' + esc(p.id) + '">' + (p.id===activeProfile?'Selected':'Switch') + '</button>' + (p.id!=="default"?'<button class="icon-btn delete-profile" data-id="'+esc(p.id)+'" aria-label="Delete '+esc(p.name)+'">×</button>':'') + '</div></div>'; }).join("");
+  }
+  function switchProfile(id) {
+    var p=profiles.filter(function(x){return x.id===id;})[0]; if(!p)return;
+    function activate(){ activeProfile=p.id; writeStore("reel.activeProfile",activeProfile); closeProfiles(); router(); }
+    if(!p.pinHash){activate();return;}
+    var pin=window.prompt("Enter this profile's 4-digit PIN"); if(pin===null)return;
+    if(!/^[0-9]{4}$/.test(pin)){window.alert("Enter the 4-digit PIN for this profile.");return;}
+    hashPin(pin).then(function(h){ if(h===p.pinHash)activate(); else window.alert("That PIN did not match."); }).catch(function(){window.alert("Could not check this PIN in this browser.");});
+  }
+  function initProfiles() {
+    updateProfileButton();
+    $("#profileTrigger").addEventListener("click",openProfiles);
+    $("#profileClose").addEventListener("click",closeProfiles);
+    $("#profileModal").addEventListener("click",function(e){if(e.target===this)closeProfiles();});
+    $("#profileForm").addEventListener("submit",function(e){
+      e.preventDefault(); var name=$("#profileNameInput").value.trim(), avatar=$("#profileAvatarInput").value, pin=$("#profilePinInput").value.trim();
+      if(!name)return; if(pin && !/^[0-9]{4}$/.test(pin)){window.alert("Use exactly four digits, or leave the PIN blank.");return;}
+      hashPin(pin).then(function(pinHash){ var id="p-"+Date.now().toString(36)+Math.random().toString(36).slice(2,6); profiles.push({id:id,name:name,avatar:avatar,pinHash:pinHash,createdAt:Date.now()}); saveProfiles(); $("#profileForm").reset(); renderProfiles(); }).catch(function(e){window.alert(e.message);});
+    });
+    $("#profileList").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var id=b.getAttribute("data-id");if(b.classList.contains("choose-profile"))switchProfile(id);if(b.classList.contains("delete-profile")&&window.confirm("Delete this profile and its local list/history?")){["recent","myList"].forEach(function(k){dropStore("reel.profile."+id+"."+k);});profiles=profiles.filter(function(p){return p.id!==id;});if(activeProfile===id){activeProfile=(profiles[0]&&profiles[0].id)||"default";writeStore("reel.activeProfile",activeProfile);}saveProfiles();renderProfiles();}});
+  }
 
   /* ---------- api ---------- */
   function api(path, params) {
@@ -725,7 +913,7 @@
   /* ---------- home ---------- */
   function renderHome(kind) {
     window.scrollTo(0, 0);
-    document.title = kind === "tv" ? "TV shows · Reel" : "Movies · Reel";
+    document.title = kind === "tv" ? "Series · Reel" : "Movies · Reel";
     var isTV = kind === "tv";
     var shelves = isTV ? [
       { id: "trending", title: "Trending shows", path: "/trending/tv/week" },
@@ -776,7 +964,7 @@
       })() +
       "</div>" +
       '<p class="hero-overview">' + esc(o.overview || "No synopsis available yet.") + "</p>" +
-      '<div class="actions"><a class="btn primary" href="' + watch + '">' + ICON_PLAY + " Play now</a>" +
+      '<div class="actions"><a class="btn primary" href="' + watch + '">' + ICON_PLAY + " Watch now</a>" +
       '<a class="btn ghost" href="#/title/' + type + "/" + o.id + '">' + ICON_INFO + " More info</a></div>" +
       "</div></section>";
   }
@@ -795,17 +983,6 @@
   }
 
   /* ---------- recent ---------- */
-  function getRecent() {
-    try { return JSON.parse(readStore(RECENT_STORE) || "[]") || []; } catch (e) { return []; }
-  }
-  function saveRecent(o, type) {
-    var list = getRecent().filter(function (x) { return !(x.type === type && String(x.id) === String(o.id)); });
-    list.unshift({
-      type: type, id: o.id, title: titleOf(o), poster: o.poster_path || "",
-      year: year(dateOf(o)), vote: o.vote_average || 0
-    });
-    writeStore(RECENT_STORE, JSON.stringify(list.slice(0, 12)));
-  }
   function insertRecent() {
     var list = getRecent();
     if (!state.key) list = list.filter(function (r) {
@@ -824,15 +1001,17 @@
       '<div class="track"></div>';
     hero.insertAdjacentElement("afterend", wrap);
     wrap.querySelector(".track").innerHTML = list.map(function (r) {
-      return cardHTML(r.type, { id: r.id, title: r.title, poster_path: r.poster, vote_average: r.vote });
+      var resume=r.progress>30&&r.duration>0&&r.progress<r.duration-30;
+      var href=r.type==="tv"?'#/watch/tv/'+r.id+'/'+(r.season||1)+'/'+(r.episode||1):'#/watch/movie/'+r.id;
+      return '<a class="card" href="'+href+'" aria-label="Continue '+esc(r.title)+'"><div class="card-art continue-art">'+(r.poster?'<img loading="lazy" src="'+img(r.poster,"w500")+'" alt="'+esc(r.title)+'">':'')+(resume?'<span class="progress-line"><i style="width:'+Math.max(2,Math.min(100,Math.round(100*r.progress/r.duration)))+'%"></i></span>':'')+'</div><span class="card-title">'+esc(r.title)+'</span></a>';
     }).join("");
   }
 
   /* ---------- popular ---------- */
   function renderPopular() {
     window.scrollTo(0, 0);
-    document.title = "Popular · Reel";
-    $("#view").innerHTML = '<section class="page-head"><h1>Popular</h1><p>What everyone is watching this week.</p></section>' +
+    document.title = "Trending · Reel";
+    $("#view").innerHTML = '<section class="page-head"><h1>Trending</h1><p>What everyone is watching this week.</p></section>' +
       '<div class="grid" id="popGrid">' + skeletonCards(12) + "</div>";
     api("/trending/all/week").then(function (d) {
       var items = (d.results || []).filter(function (o) { return o.media_type !== "person"; });
@@ -841,57 +1020,50 @@
     }).catch(function (e) { handleError(e); });
   }
 
+  function renderGenres() {
+    window.scrollTo(0,0); document.title="Genres · Reel";
+    $("#view").innerHTML='<section class="page-head"><h1>Browse by genre</h1><p>Find your next favorite by mood.</p></section><div class="settings-tabs"><button class="genre-chip active" data-kind="movie">Movies</button><button class="genre-chip" data-kind="tv">Series</button></div><div class="genre-grid" id="genreGrid"><span class="inline-error">Loading genres…</span></div><div id="genreResults"></div>';
+    var kind="movie";
+    function load(){ api("/genre/"+kind+"/list",{language:"en-US"}).then(function(d){ var g=$("#genreGrid"); if(!g)return; g.innerHTML=(d.genres||[]).map(function(x){return '<button class="genre-chip" data-genre="'+x.id+'">'+esc(x.name)+'</button>';}).join(""); }).catch(function(){var g=$("#genreGrid");if(g)g.innerHTML='<span class="inline-error">Could not load genres.</span>';}); }
+    load();
+    $("#view").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;if(b.hasAttribute("data-kind")){kind=b.getAttribute("data-kind");$$("[data-kind]",$("#view")).forEach(function(x){x.classList.toggle("active",x===b);});load();$("#genreResults").innerHTML="";return;}if(b.hasAttribute("data-genre")){var id=b.getAttribute("data-genre"),name=b.textContent;$("#genreResults").innerHTML='<section class="shelf"><div class="shelf-head"><h2>'+esc(name)+'</h2></div><div class="grid" id="genreTitles">'+skeletonCards(8)+'</div></section>';var path=kind==="tv"?"/discover/tv":"/discover/movie";api(path,{with_genres:id,sort_by:"popularity.desc",language:"en-US"}).then(function(d){var g=$("#genreTitles");if(g)g.innerHTML=(d.results||[]).map(function(x){return cardHTML(kind,x);}).join("")||'<span class="inline-error">No titles found.</span>';}).catch(function(){var g=$("#genreTitles");if(g)g.innerHTML='<span class="inline-error">Could not load titles for this genre.</span>';});}});
+  }
+
+  function renderMyList() {
+    window.scrollTo(0,0); document.title="My list · Reel";
+    var items=getMyList();
+    $("#view").innerHTML='<section class="page-head"><h1>My list</h1><p>Saved for '+esc((profiles.filter(function(p){return p.id===activeProfile;})[0]||{}).name||"this profile")+'.</p></section><div class="grid" id="myListGrid"></div>';
+    var grid=$("#myListGrid");
+    if(!items.length){grid.innerHTML='<div class="state"><h2>Your list is waiting</h2><p>Save films and series with the + My list button and they’ll be here.</p><a class="btn primary" href="#/">Explore titles</a></div>';return;}
+    grid.innerHTML=items.map(function(x){return cardHTML(x.type,{id:x.id,title:x.title,name:x.title,poster_path:x.poster,vote_average:x.vote});}).join("");
+  }
+
   /* ---------- settings ---------- */
   function renderSettings() {
     window.scrollTo(0, 0);
     document.title = "Settings · Reel";
-    var themes = [
-      ["red", "Crimson", "#ff2b3d"], ["lime", "Lime", "#c8f751"], ["ice", "Ice", "#58c8ff"],
-      ["violet", "Violet", "#a78bfa"], ["amber", "Amber", "#ffb020"], ["mono", "Mono", "#e6e9ee"]
-    ];
-    var sw = themes.map(function (th) {
-      return '<button class="swatch' + (prefs.theme === th[0] ? " on" : "") + '" data-theme="' + th[0] + '">' +
-        '<i style="background:' + th[2] + '"></i><span>' + th[1] + "</span></button>";
-    }).join("");
-    $("#view").innerHTML = '<section class="page-head"><h1>Settings</h1><p>Make Reel yours.</p></section>' +
-      '<div class="settings">' +
-        '<div class="set-group"><h2>Theme</h2><p class="set-note">Accent colour across the app and the built-in player.</p><div class="swatches">' + sw + "</div></div>" +
-        '<div class="set-group"><h2>Browsing</h2>' +
-          '<div class="set-row"><div><b>Start page</b><span>Where Reel opens first.</span></div><select id="startSel">' +
-            '<option value="movies"' + (prefs.start === "movies" ? " selected" : "") + '>Movies</option>' +
-            '<option value="tv"' + (prefs.start === "tv" ? " selected" : "") + '>TV shows</option>' +
-            '<option value="popular"' + (prefs.start === "popular" ? " selected" : "") + '>Popular</option></select></div>' +
-          '<div class="set-row"><div><b>Autoplay</b><span>Start playback as soon as the player opens.</span></div><button class="switch' + (prefs.autoplay ? " on" : "") + '" id="autoSw" role="switch" aria-checked="' + prefs.autoplay + '"><i></i></button></div>' +
-          '<div class="set-row"><div><b>Reduce motion</b><span>Turn off hover and transition animation.</span></div><button class="switch' + (prefs.motion ? "" : " on") + '" id="motionSw" role="switch" aria-checked="' + (!prefs.motion) + '"><i></i></button></div>' +
-        "</div>" +
-        '<div class="set-group"><h2>Your data</h2>' +
-          '<div class="set-row"><div><b>Watch history</b><span>Recently watched titles on this device.</span></div><button class="btn ghost" id="clearRecent">Clear history</button></div>' +
-        "</div>" +
-        '<div class="set-group"><h2>About</h2>' +
-          '<p class="set-note">Reel is a single-file front end for TMDB metadata and the vidfast player. Posters and details come from TMDB; playback is provided by vidfast.</p>' +
-          '<div class="set-row"><div><b>TMDB API key</b><span>Built in for personal use.</span></div><code>••••' + DEFAULT_KEY.slice(-4) + "</code></div>" +
-        "</div>" +
-      "</div>";
-
-    $$(".swatch").forEach(function (b) {
-      b.onclick = function () {
-        prefs.theme = b.getAttribute("data-theme");
-        savePrefs();
-        $$(".swatch").forEach(function (x) { x.classList.toggle("on", x === b); });
-      };
-    });
+    var themes = [["red","Nexus red","#ff1834"],["ember","Ember","#ff654f"],["rose","Rose","#ff5c8a"],["gold","Gold","#ffc45c"],["lime","Lime","#b9ef54"],["ice","Ice","#62c7ff"],["teal","Teal","#38d5c3"],["violet","Violet","#b18cff"],["amber","Amber","#ffb020"],["mono","Mono","#e2e4e8"]];
+    var sw = themes.map(function (th) { return '<button class="swatch' + (prefs.theme === th[0] ? " on" : "") + '" data-theme="' + th[0] + '"><i style="background:' + th[2] + '"></i><span>' + th[1] + "</span></button>"; }).join("");
+    var providers = '<option value="vidfast"' + (prefs.provider === "vidfast" ? " selected" : "") + '>Vidfast</option><option value="vidy"' + (prefs.provider === "vidy" ? " selected" : "") + '>Vidy</option>';
+    $("#view").innerHTML = '<section class="page-head"><h1>Settings</h1><p>Your look, your player, your profiles.</p></section><div class="settings">' +
+      '<div class="set-group"><h2>Appearance</h2><p class="set-note">Nexus red is the default. Pick an accent that feels right.</p><div class="swatches">' + sw + "</div></div>" +
+      '<div class="set-group"><h2>Playback</h2><div class="set-row"><div><b>Player provider</b><span>Choose where playback opens. Vidfast remains available.</span></div><select id="providerSel">' + providers + "</select></div>" +
+      '<div class="set-row"><div><b>Autoplay</b><span>Off by default. Starts automatically when supported; your browser or player may require muted playback.</span></div><button class="switch' + (prefs.autoplay ? " on" : "") + '" id="autoSw" role="switch" aria-checked="' + prefs.autoplay + '"><i></i></button></div>' +
+      '<div class="set-row"><div><b>Episode selector</b><span>Show season and episode controls in Vidy.</span></div><button class="switch' + (prefs.episodeSelector ? " on" : "") + '" id="episodeSw" role="switch" aria-checked="' + prefs.episodeSelector + '"><i></i></button></div>' +
+      '<div class="set-row"><div><b>Next episode button</b><span>Offer the next episode in Vidy.</span></div><button class="switch' + (prefs.nextEpisode ? " on" : "") + '" id="nextSw" role="switch" aria-checked="' + prefs.nextEpisode + '"><i></i></button></div>' +
+      '<div class="set-row"><div><b>Automatically play next</b><span>Continue to the next episode when one ends.</span></div><button class="switch' + (prefs.autoplayNextEpisode ? " on" : "") + '" id="autoNextSw" role="switch" aria-checked="' + prefs.autoplayNextEpisode + '"><i></i></button></div></div>' +
+      '<div class="set-group"><h2>Browsing</h2><div class="set-row"><div><b>Start page</b><span>Where Reel opens first.</span></div><select id="startSel"><option value="movies"' + (prefs.start === "movies" ? " selected" : "") + '>Movies</option><option value="tv"' + (prefs.start === "tv" ? " selected" : "") + '>Series</option><option value="popular"' + (prefs.start === "popular" ? " selected" : "") + '>Trending</option></select></div>' +
+      '<div class="set-row"><div><b>Reduce motion</b><span>Turn off transitions and motion effects.</span></div><button class="switch' + (prefs.motion ? "" : " on") + '" id="motionSw" role="switch" aria-checked="' + (!prefs.motion) + '"><i></i></button></div></div>' +
+      '<div class="set-group"><h2>Profiles and data</h2><div class="set-row"><div><b>Profiles</b><span>Separate watchlists and progress on this device.</span></div><button class="btn ghost" id="manageProfiles">Manage profiles</button></div><div class="set-row"><div><b>Watch history</b><span>Recently watched titles for this profile.</span></div><button class="btn ghost" id="clearRecent">Clear history</button></div><div class="set-row"><div><b>My list</b><span>Saved titles for this profile.</span></div><button class="btn ghost" id="clearList">Clear my list</button></div></div>' +
+      '<div class="set-group"><h2>About Reel</h2><p class="set-note">Reel provides discovery and metadata. Vidfast and Vidy are third-party embedded players. Subtitles, where available, are controlled by the selected player.</p><div class="set-row"><div><b>TMDB API key</b><span>Built in for personal use.</span></div><code>••••' + DEFAULT_KEY.slice(-4) + "</code></div></div></div>";
+    $$(".swatch").forEach(function (b) { b.onclick = function () { prefs.theme = b.getAttribute("data-theme"); savePrefs(); $$(".swatch").forEach(function (x) { x.classList.toggle("on", x === b); }); }; });
+    $("#providerSel").onchange = function () { prefs.provider = this.value; savePrefs(); };
     $("#startSel").onchange = function () { prefs.start = this.value; savePrefs(); };
-    $("#autoSw").onclick = function () {
-      prefs.autoplay = !prefs.autoplay; savePrefs();
-      this.classList.toggle("on", prefs.autoplay);
-      this.setAttribute("aria-checked", prefs.autoplay);
-    };
-    $("#motionSw").onclick = function () {
-      prefs.motion = !prefs.motion; savePrefs();
-      this.classList.toggle("on", !prefs.motion);
-      this.setAttribute("aria-checked", !prefs.motion);
-    };
-    $("#clearRecent").onclick = function () { dropStore(RECENT_STORE); this.textContent = "Cleared"; this.disabled = true; };
+    [["autoSw","autoplay"],["episodeSw","episodeSelector"],["nextSw","nextEpisode"],["autoNextSw","autoplayNextEpisode"]].forEach(function (pair) { var b = $("#" + pair[0]); b.onclick = function () { prefs[pair[1]] = !prefs[pair[1]]; savePrefs(); b.classList.toggle("on", prefs[pair[1]]); b.setAttribute("aria-checked", prefs[pair[1]]); }; });
+    $("#motionSw").onclick = function () { prefs.motion = !prefs.motion; savePrefs(); this.classList.toggle("on", !prefs.motion); this.setAttribute("aria-checked", !prefs.motion); };
+    $("#clearRecent").onclick = function () { dropStore(profileKey("recent")); if (activeProfile === "default") dropStore(RECENT_STORE); this.textContent = "Cleared"; this.disabled = true; };
+    $("#clearList").onclick = function () { writeStore(profileKey("myList"), "[]"); this.textContent = "Cleared"; this.disabled = true; };
+    $("#manageProfiles").onclick = openProfiles;
   }
 
   /* ---------- detail ---------- */
@@ -952,6 +1124,7 @@
         (genres ? "<span>" + esc(genres) + "</span>" : "") + "</div>" +
         '<p class="overview">' + esc(d.overview || "No synopsis available yet.") + "</p>" +
         '<div class="actions"><a class="btn primary" href="' + watch + '">' + ICON_PLAY + " Watch now</a>" +
+        '<button class="btn ghost save-title" data-type="' + type + '" data-id="' + id + '" data-title="' + esc(titleOf(d)) + '" data-poster="' + esc(d.poster_path || '') + '" data-year="' + esc(yr) + '" data-vote="' + esc(d.vote_average || 0) + '">' + (isSaved(type,id)?'✓ In my list':'+ My list') + '</button>' +
         (trailer ? '<button class="btn ghost" id="trailerBtn" data-key="' + esc(trailer.key) + '">Trailer</button>' : "") +
         "</div>" +
         "</div></div>" +
@@ -1083,51 +1256,42 @@
 
   /* ---------- watch ---------- */
   function embedURL(type, id, season, episode) {
-    var path = type === "tv" ? "tv/" + id + "/" + season + "/" + episode : "movie/" + id;
-    return "https://vidfast.vc/" + path + "?autoPlay=" + (prefs.autoplay ? "true" : "false") + "&theme=" + ACCENT +
-      (type === "tv" ? "&nextButton=true&autoNext=true" : "");
+    var recent=getRecent().filter(function(x){return x.type===type&&String(x.id)===String(id);})[0];
+    if(prefs.provider==="vidy"){
+      var route=type==="tv"?"tv/"+id+"/"+season+"/"+episode:"movie/"+id;
+      var params=new URLSearchParams({color:ACCENT,autoplay:prefs.autoplay?"true":"false"});
+      if(recent&&recent.progress>0)params.set("progress",Math.floor(recent.progress));
+      if(type==="tv"){
+        if(prefs.nextEpisode)params.set("nextEpisode","true");
+        if(prefs.episodeSelector)params.set("episodeSelector","true");
+        if(prefs.autoplayNextEpisode)params.set("autoplayNextEpisode","true");
+      }
+      return "https://vidy.st/"+route+"?"+params.toString();
+    }
+    var oldPath=type==="tv"?"tv/"+id+"/"+season+"/"+episode:"movie/"+id;
+    return "https://vidfast.vc/"+oldPath+"?autoPlay="+(prefs.autoplay?"true":"false")+"&theme="+ACCENT+(type==="tv"?"&nextButton="+(prefs.nextEpisode?"true":"false")+"&autoNext="+(prefs.autoplayNextEpisode?"true":"false"):"");
   }
 
   function renderWatch(type, id, season, episode) {
-    window.scrollTo(0, 0);
-    document.title = "Watching · Reel";
-    var isTV = type === "tv";
-    $("#view").innerHTML = '<div class="watch"><div class="watch-stage"><div class="stage-skel skel"></div></div></div>';
-
-    api("/" + type + "/" + id).then(function (d) {
-      var src = embedURL(type, id, season, episode);
-      var seasons = (d.seasons || []).filter(function (s) { return s.season_number > 0; });
-      var yr = year(dateOf(d));
-      var seasonSelect = isTV ? seasons.map(function (s) {
-        return '<option value="' + s.season_number + '"' + (String(s.season_number) === String(season) ? " selected" : "") + ">Season " + s.season_number + "</option>";
-      }).join("") : "";
-      document.title = titleOf(d) + " · Reel";
-
-      $("#view").innerHTML = '<div class="watch">' +
-        '<div class="watch-stage"><iframe src="' + esc(src) + '" title="' + esc(titleOf(d)) + ' player" allow="autoplay; fullscreen; encrypted-media; picture-in-picture; clipboard-write" referrerpolicy="origin"></iframe></div>' +
-        '<div class="watch-head"><div>' +
-        '<div class="crumb"><a href="#/">Home</a><span>/</span><a href="#/title/' + type + "/" + id + '">' + esc(titleOf(d)) + "</a>" +
-        (isTV ? "<span>/</span><span>S" + esc(season) + " E" + esc(episode) + "</span>" : "") + "</div>" +
-        "<h1>" + esc(titleOf(d)) + "</h1>" +
-        '<div class="meta">' + scoreHTML(d.vote_average) + '<span class="rt-badges" id="rtBadges"></span>' + (yr ? "<span>" + yr + "</span>" : "") +
-        '<span class="hero-kind">' + (isTV ? "Series" : "Film") + "</span></div></div>" +
-        '<div class="actions"><a class="btn ghost" href="#/title/' + type + "/" + id + '">' + ICON_LEFT + " Details</a>" +
-        '<a class="btn ghost" href="' + esc(src) + '" target="_blank" rel="noopener noreferrer">Open player</a></div></div>' +
-        (isTV ? '<div class="watch-eps"><div class="section-head"><h2>Episodes</h2>' +
-          '<select id="wSeason" aria-label="Season">' + seasonSelect + "</select></div>" +
-          '<div class="chips" id="wChips"></div></div>' : "") +
-        "</div>";
-
-      saveRecent(d, type);
-
-      if (isTV) {
-        loadWatchChips(id, season, episode);
-        var sel = $("#wSeason");
-        if (sel) sel.addEventListener("change", function () {
-          location.hash = "#/watch/tv/" + id + "/" + sel.value + "/1";
-        });
-      }
-    }).catch(function (e) { handleError(e); });
+    window.scrollTo(0,0); document.body.classList.add("is-watching"); document.title="Loading player · Reel";
+    var isTV=type==="tv";
+    $("#view").innerHTML='<div class="watch watch-cinema"><div class="watch-stage" id="playerStage"><div class="stage-skel skel"></div></div></div>';
+    api("/"+type+"/"+id).then(function(d){
+      var src=embedURL(type,id,season,episode), yr=year(dateOf(d));
+      var recent=getRecent().filter(function(x){return x.type===type&&String(x.id)===String(id);})[0];
+      var seasonSelect=isTV?(d.seasons||[]).filter(function(s){return s.season_number>0;}).map(function(s){return '<option value="'+s.season_number+'"'+(String(s.season_number)===String(season)?" selected":"")+">Season "+s.season_number+"</option>";}).join(""):"";
+      window.currentPlayback={type:type,id:id,season:Number(season)||1,episode:Number(episode)||1};
+      document.title=titleOf(d)+" · Reel";
+      var frameAllow=prefs.provider==="vidy"?'allowfullscreen allow="encrypted-media; autoplay *; fullscreen* "':'allow="autoplay *; fullscreen *; encrypted-media; picture-in-picture; clipboard-write" allowfullscreen';
+      var subtitleHint=prefs.provider==="vidy"?"Subtitles, when available, are selected in the player.":"Use the player’s own controls for available subtitles.";
+      var progressLabel=recent&&recent.progress?"Resume from "+Math.floor(recent.progress/60)+" min":"Now playing";
+      $("#view").innerHTML='<div class="watch watch-cinema"><div class="watch-stage" id="playerStage"><iframe id="playerFrame" src="'+esc(src)+'" title="'+esc(titleOf(d))+' player" '+frameAllow+' referrerpolicy="origin"></iframe></div>'+
+        '<div class="watch-chrome"><div class="watch-label"><a class="icon-btn" data-player-action="exit" href="#/title/'+type+'/'+id+'" aria-label="Back to details">'+ICON_LEFT+'</a><span>'+esc(progressLabel)+'</span><span class="watch-subtitle">'+esc(titleOf(d))+(isTV?' · S'+esc(season)+' E'+esc(episode):'')+'</span></div><div class="watch-tools">'+(isTV?'<button class="icon-btn" data-player-action="episodes" aria-label="Choose episode">≡</button>':'')+'<button class="icon-btn" data-player-action="fullscreen" aria-label="Enter fullscreen">⛶</button><a class="icon-btn" href="'+esc(src)+'" target="_blank" rel="noopener noreferrer" aria-label="Open provider in new tab">↗</a></div></div>'+
+        '<div class="watch-chrome watch-chrome-bottom"><div class="watch-label">'+esc(yr)+(yr?' · ':'')+(isTV?'Series':'Film')+'<span class="watch-subtitle">'+esc(subtitleHint)+'</span></div><div class="watch-tools"><button class="btn ghost" data-player-action="exit" data-href="#/title/'+type+'/'+id+'">Exit player</button></div></div></div>'+
+        (isTV?'<div class="watch-eps" id="watchEps" hidden><div class="section-head"><h2>Episodes</h2><div class="watch-tools"><select id="wSeason" aria-label="Season">'+seasonSelect+'</select><button class="icon-btn" data-player-action="episodes" aria-label="Close episode selector">×</button></div></div><div class="chips" id="wChips"></div></div>':"")+'</div>';
+      saveRecent(d,type,season,episode);
+      if(isTV){loadWatchChips(id,season,episode);var sel=$("#wSeason");if(sel)sel.addEventListener("change",function(){location.hash="#/watch/tv/"+id+"/"+sel.value+"/1";});}
+    }).catch(function(e){document.body.classList.remove("is-watching");handleError(e);});
   }
 
   function loadWatchChips(showId, season, current) {
@@ -1178,19 +1342,24 @@
   /* ---------- router ---------- */
   function router() {
     closeTrailer();
+    document.body.classList.remove("episode-picker-open");
     var raw = location.hash.replace(/^#/, "");
     var qi = raw.indexOf("?");
     var pathPart = qi >= 0 ? raw.slice(0, qi) : raw;
     var query = new URLSearchParams(qi >= 0 ? raw.slice(qi + 1) : "");
     var seg = pathPart.split("/").filter(Boolean);
 
+    if (!(seg[0] === "watch")) document.body.classList.remove("is-watching");
     if (!seg.length) {
       if (prefs.start === "tv") { setTab("tv"); renderHome("tv"); return; }
       if (prefs.start === "popular") { setTab("popular"); renderPopular(); return; }
-      setTab("movies"); renderHome("movie"); return;
+      setTab("home"); renderHome("movie"); return;
     }
     if (seg.length === 1 && seg[0] === "tv") { setTab("tv"); renderHome("tv"); return; }
+    if (seg.length === 1 && seg[0] === "movies") { setTab("movies"); renderHome("movie"); return; }
     if (seg.length === 1 && seg[0] === "popular") { setTab("popular"); renderPopular(); return; }
+    if (seg.length === 1 && seg[0] === "genres") { setTab("genres"); renderGenres(); return; }
+    if (seg.length === 1 && seg[0] === "my-list") { setTab("my-list"); renderMyList(); return; }
     if (seg.length === 1 && seg[0] === "settings") { setTab("settings"); renderSettings(); return; }
     if (seg[0] === "title" && seg.length >= 3) {
       setTab(seg[1] === "tv" ? "tv" : "movies");
@@ -1212,8 +1381,12 @@
 
 
   $("#trailerClose").addEventListener("click", closeTrailer);
+  initProfiles();
+  $("#profileTrigger").addEventListener("keydown",function(e){if(e.key==="Escape")closeProfiles();});
+  document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".save-title");if(!b)return;var item={type:b.getAttribute("data-type"),id:b.getAttribute("data-id"),title:b.getAttribute("data-title"),poster:b.getAttribute("data-poster"),year:b.getAttribute("data-year"),vote:Number(b.getAttribute("data-vote"))||0};var saved=toggleMyList(item);b.textContent=saved?"✓ In my list":"+ My list";b.classList.toggle("saved",saved);});
+  document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-player-action]");if(!b)return;var action=b.getAttribute("data-player-action");if(action==="exit"){document.body.classList.remove("is-watching");location.hash=b.getAttribute("href")||b.getAttribute("data-href")||"#/";}if(action==="fullscreen"){var root=$(".watch-cinema");if(document.fullscreenElement)document.exitFullscreen();else if(root&&root.requestFullscreen)root.requestFullscreen().catch(function(){});}if(action==="episodes"){var ep=$("#watchEps");if(ep){ep.hidden=!ep.hidden;ep.classList.toggle("open",!ep.hidden);document.body.classList.toggle("episode-picker-open",!ep.hidden);$$("[data-player-action='episodes']").forEach(function(x){x.setAttribute("aria-expanded",String(!ep.hidden));});}}});
   $("#trailerModal").addEventListener("click", function (e) { if (e.target === this) closeTrailer(); });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeTrailer(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") { closeTrailer(); if (!$("#profileModal").hidden) closeProfiles(); var ep=$("#watchEps"); if(ep && !ep.hidden){ep.hidden=true;ep.classList.remove("open");document.body.classList.remove("episode-picker-open");$$("[data-player-action='episodes']").forEach(function(x){x.setAttribute("aria-expanded","false");});return;} if (document.body.classList.contains("is-watching") && !document.fullscreenElement) { document.body.classList.remove("is-watching"); location.hash="#/"; } } });
 
   $("#searchForm").addEventListener("submit", function (ev) {
     ev.preventDefault();
@@ -1222,6 +1395,16 @@
   });
 
   window.addEventListener("hashchange", function () { if (state.key) router(); });
+  window.addEventListener("message", function(ev){
+    var frame=$("#playerFrame"); if(!frame || ev.source!==frame.contentWindow)return;
+    var allowed=prefs.provider==="vidy"?["https://vidy.st","https://www.vidy.st"]:["https://vidfast.vc","https://vidfast.to"];
+    if(allowed.indexOf(ev.origin)<0 || typeof ev.data!=="string")return;
+    try{
+      var msg=JSON.parse(ev.data), payload=msg && msg.data && typeof msg.data==="object" ? msg.data : msg;
+      if(payload && payload.event==="timeupdate") savePlaybackProgress(window.currentPlayback,Number(payload.currentTime),Number(payload.duration));
+      else if(payload && payload.event==="ended") savePlaybackProgress(window.currentPlayback,Number(payload.currentTime)||0,Number(payload.duration),true);
+    }catch(e){}
+  });
 
   document.addEventListener("click", function (ev) {
     var t = ev.target;
